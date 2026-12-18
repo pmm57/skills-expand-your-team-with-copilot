@@ -190,6 +190,31 @@ section h3 {
   justify-content: center;
 }
 
+.sharing-controls {
+  margin-top: 12px;
+}
+
+.sharing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sharing-status:not(:empty) {
+  margin-top: 8px;
+}
+
+.manual-copy input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px;
+}
+
+#shared-activity-navigation {
+  margin-bottom: 12px;
+}
+
 /* Activity Tag */
 .activity-tag {
   position: absolute;
