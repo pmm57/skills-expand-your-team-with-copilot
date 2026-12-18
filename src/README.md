@@ -6,6 +6,11 @@ A super simple website application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- Share an activity using your device's share menu or copy its link
+
+Shared links open the selected activity. Select **See all activities** to return
+to the full list. If automatic copying is unavailable, copy the displayed link
+manually.
 
 ## Development Guide
 

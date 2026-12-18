@@ -1,6 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
+  const sharedActivityNavigation = document.getElementById("shared-activity-navigation");
+  const sharedActivity = new URLSearchParams(window.location.search).get("activity");
+  if (sharedActivity !== null) {
+    sharedActivityNavigation.classList.remove("hidden");
+    document.querySelector(".sidebar-filters").classList.add("hidden");
+  }
   const messageDiv = document.getElementById("message");
   const registrationModal = document.getElementById("registration-modal");
   const modalActivityName = document.getElementById("modal-activity-name");
@@ -375,12 +381,12 @@ document.addEventListener("DOMContentLoaded", () => {
       let queryParams = [];
 
       // Handle day filter
-      if (currentDay) {
+      if (currentDay && sharedActivity === null) {
         queryParams.push(`day=${encodeURIComponent(currentDay)}`);
       }
 
       // Handle time range filter
-      if (currentTimeRange) {
+      if (currentTimeRange && sharedActivity === null) {
         const range = timeRanges[currentTimeRange];
 
         // Handle weekend special case
@@ -397,6 +403,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const queryString =
         queryParams.length > 0 ? `?${queryParams.join("&")}` : "";
       const response = await fetch(`/activities${queryString}`);
+      if (!response.ok) {
+        throw new Error(`Failed to load activities: ${response.status}`);
+      }
       const activities = await response.json();
 
       // Save the activities data
@@ -415,6 +424,20 @@ document.addEventListener("DOMContentLoaded", () => {
   function displayFilteredActivities() {
     // Clear the activities list
     activitiesList.innerHTML = "";
+
+    if (sharedActivity !== null) {
+      if (Object.hasOwn(allActivities, sharedActivity)) {
+        renderActivityCard(sharedActivity, allActivities[sharedActivity]);
+      } else {
+        activitiesList.innerHTML = `
+          <div class="no-results">
+            <h4>Activity not found</h4>
+            <p>This activity may have been renamed or removed.</p>
+          </div>
+        `;
+      }
+      return;
+    }
 
     // Apply client-side filtering - this handles category filter and search, plus weekend filter
     let filteredActivities = {};
@@ -589,6 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    activityCard.appendChild(createSharingControls(name));
     activitiesList.appendChild(activityCard);
   }
 
